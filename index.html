@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VoidStudio — Create Software With Ideas</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    :root{
+      --bg:#070b14;
+      --panel:#101827;
+      --panel2:#121d31;
+      --border:rgba(255,255,255,0.08);
+      --text:#ffffff;
+      --muted:#9aa4b2;
+      --primary:#7c5cff;
+      --primary2:#00d4ff;
+      --success:#00d48a;
+      --danger:#ff5c7a;
+      --shadow:0 20px 60px rgba(0,0,0,0.35);
+    }
+
+    body{
+      font-family:'Inter',sans-serif;
+      background:linear-gradient(to bottom,#06070d,#0b1220);
+      color:var(--text);
+      overflow-x:hidden;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    .container{
+      width:min(1200px,92%);
+      margin:auto;
+    }
+
+    nav{
+      position:sticky;
+      top:0;
+      z-index:100;
+      backdrop-filter:blur(12px);
+      background:rgba(6,8,14,0.75);
+      border-bottom:1px solid var(--border);
+    }
+
+    .nav-inner{
+      height:80px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-weight:800;
+      font-size:22px;
+    }
+
+    .logo-icon{
+      width:42px;
+      height:42px;
+      border-radius:12px;
+      background:linear-gradient(135deg,var(--primary),var(--primary2));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:900;
+      box-shadow:0 0 30px rgba(124,92,255,0.45);
+    }
+
+    .nav-links{
+      display:flex;
+      align-items:center;
+      gap:26px;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .nav-actions{
+      display:flex;
+      gap:14px;
+      align-items:center;
+    }
+
+    .btn{
+      padding:14px 22px;
+      border-radius:14px;
+      border:none;
+      cursor:pointer;
+      font-weight:700;
+      transition:0.25s;
+    }
+
+    .btn-primary{
+      background:linear-gradient(135deg,var(--primary),var(--primary2));
+      color:white;
+      box-shadow:0 12px 30px rgba(124,92,255,0.3);
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-2px);
+    }
+
+    .btn-outline{
+      background:transparent;
+      color:white;
+      border:1px solid var(--border);
+    }
+
+    .hero{
+      padding:100px 0 70px;
+      position:relative;
+    }
+
+    .glow{
+      position:absolute;
+      width:600px;
+      height:600px;
+      background:radial-gradient(circle,rgba(124,92,255,0.22),transparent 70%);
+      top:-200px;
+      left:-150px;
+      z-index:-1;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:60px;
+      align-items:center;
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 16px;
+      border-radius:999px;
+      background:rgba(255,255,255,0.05);
+      border:1px solid var(--border);
+      margin-bottom:24px;
+      color:#c7d2fe;
+      font-size:14px;
+    }
+
+    .hero h1{
+      font-size:68px;
+      line-height:1;
+      margin-bottom:24px;
+      letter-spacing:-2px;
+    }
+
+    .gradient{
+      background:linear-gradient(to right,#ffffff,#8fdcff,#9d8dff);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .hero p{
+      color:var(--muted);
+      font-size:18px;
+      line-height:1.7;
+      margin-bottom:36px;
+    }
+
+    .prompt-box{
+      background:rgba(16,24,39,0.9);
+      border:1px solid var(--border);
+      border-radius:24px;
+      padding:22px;
+      box-shadow:var(--shadow);
+    }
+
+    .prompt-header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:18px;
+    }
+
+    .dots{
+      display:flex;
+      gap:8px;
+    }
+
+    .dot{
+      width:10px;
+      height:10px;
+      border-radius:50%;
+      background:#394150;
+    }
+
+    textarea{
+      width:100%;
+      min-height:160px;
+      background:#0b1220;
+      border:1px solid rgba(255,255,255,0.06);
+      border-radius:18px;
+      color:white;
+      padding:18px;
+      resize:none;
+      font-size:15px;
+      outline:none;
+      margin-bottom:18px;
+    }
+
+    .ai-actions{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+    }
+
+    .tag{
+      padding:10px 16px;
+      border-radius:999px;
+      background:rgba(255,255,255,0.04);
+      border:1px solid var(--border);
+      color:#d6dce5;
+      font-size:13px;
+    }
+
+    .preview{
+      background:linear-gradient(180deg,#111827,#0c1322);
+      border:1px solid var(--border);
+      border-radius:26px;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+    }
+
+    .preview-top{
+      height:58px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 20px;
+      border-bottom:1px solid var(--border);
+      background:rgba(255,255,255,0.02);
+    }
+
+    .url{
+      background:#0a1020;
+      border:1px solid rgba(255,255,255,0.06);
+      border-radius:10px;
+      padding:10px 16px;
+      color:#a8b1bd;
+      width:70%;
+      font-size:14px;
+    }
+
+    .preview-body{
+      padding:30px;
+    }
+
+    .dashboard{
+      display:grid;
+      grid-template-columns:220px 1fr;
+      gap:22px;
+    }
+
+    .sidebar{
+      background:#0c1320;
+      border-radius:20px;
+      padding:18px;
+      border:1px solid rgba(255,255,255,0.04);
+    }
+
+    .side-item{
+      padding:14px;
+      border-radius:12px;
+      margin-bottom:10px;
+      color:#aab4c0;
+      transition:0.2s;
+    }
+
+    .side-item.active{
+      background:linear-gradient(135deg,var(--primary),#5b7cff);
+      color:white;
+    }
+
+    .workspace{
+      background:#0c1320;
+      border-radius:20px;
+      padding:22px;
+      border:1px solid rgba(255,255,255,0.04);
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:16px;
+      margin-top:18px;
+    }
+
+    .card{
+      background:#101827;
+      border:1px solid rgba(255,255,255,0.04);
+      border-radius:18px;
+      padding:18px;
+    }
+
+    .card h4{
+      margin-bottom:10px;
+    }
+
+    .small{
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.6;
+    }
+
+    section{
+      padding:90px 0;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .section-title h2{
+      font-size:52px;
+      margin-bottom:18px;
+    }
+
+    .section-title p{
+      color:var(--muted);
+      max-width:760px;
+      margin:auto;
+      line-height:1.8;
+    }
+
+    .feature-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:24px;
+    }
+
+    .feature{
+      background:linear-gradient(180deg,#101827,#0b1220);
+      border:1px solid var(--border);
+      border-radius:24px;
+      padding:28px;
+      transition:0.25s;
+    }
+
+    .feature:hover{
+      transform:translateY(-5px);
+      border-color:rgba(124,92,255,0.4);
+    }
+
+    .feature-icon{
+      width:58px;
+      height:58px;
+      border-radius:16px;
+      background:linear-gradient(135deg,var(--primary),var(--primary2));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:24px;
+      margin-bottom:20px;
+    }
+
+    .feature h3{
+      margin-bottom:14px;
+      font-size:22px;
+    }
+
+    .feature p{
+      color:var(--muted);
+      line-height:1.7;
+      font-size:15px;
+    }
+
+    .architecture{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:20px;
+    }
+
+    .stack-box{
+      background:#101827;
+      border:1px solid var(--border);
+      border-radius:22px;
+      padding:24px;
+    }
+
+    .stack-box h4{
+      margin-bottom:16px;
+      font-size:20px;
+    }
+
+    .stack-box ul{
+      list-style:none;
+      color:var(--muted);
+      line-height:2;
+      font-size:15px;
+    }
+
+    .pricing{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:24px;
+    }
+
+    .price-card{
+      background:#101827;
+      border:1px solid var(--border);
+      border-radius:26px;
+      padding:32px;
+    }
+
+    .price-card.featured{
+      border:1px solid rgba(124,92,255,0.5);
+      transform:scale(1.03);
+      box-shadow:0 20px 60px rgba(124,92,255,0.2);
+    }
+
+    .price{
+      font-size:58px;
+      margin:18px 0;
+      font-weight:800;
+    }
+
+    .price span{
+      font-size:18px;
+      color:var(--muted);
+    }
+
+    .price-card ul{
+      list-style:none;
+      margin:24px 0;
+      color:var(--muted);
+      line-height:2.2;
+    }
+
+    .cta{
+      text-align:center;
+      padding:120px 0;
+    }
+
+    .cta-box{
+      background:linear-gradient(135deg,#101827,#111c32);
+      border:1px solid var(--border);
+      border-radius:36px;
+      padding:70px 40px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .cta-box::before{
+      content:"";
+      position:absolute;
+      width:400px;
+      height:400px;
+      background:radial-gradient(circle,rgba(124,92,255,0.18),transparent 70%);
+      top:-100px;
+      right:-100px;
+    }
+
+    .cta h2{
+      font-size:56px;
+      margin-bottom:20px;
+      position:relative;
+    }
+
+    .cta p{
+      color:var(--muted);
+      max-width:720px;
+      margin:auto;
+      line-height:1.8;
+      margin-bottom:34px;
+      position:relative;
+    }
+
+    footer{
+      padding:40px 0;
+      border-top:1px solid var(--border);
+      color:var(--muted);
+    }
+
+    .footer-inner{
+      display:flex;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      gap:20px;
+    }
+
+    @media(max-width:1000px){
+      .hero-grid,
+      .dashboard,
+      .feature-grid,
+      .architecture,
+      .pricing{
+        grid-template-columns:1fr;
+      }
+
+      .cards{
+        grid-template-columns:1fr;
+      }
+
+      .hero h1{
+        font-size:52px;
+      }
+
+      .section-title h2,
+      .cta h2{
+        font-size:40px;
+      }
+
+      .nav-links{
+        display:none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="container nav-inner">
+      <div class="logo">
+        <div class="logo-icon">V</div>
+        VoidStudio
+      </div>
+
+      <div class="nav-links">
+        <a href="#">Features</a>
+        <a href="#">Architecture</a>
+        <a href="#">Marketplace</a>
+        <a href="#">Pricing</a>
+        <a href="#">Docs</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="btn btn-outline">Login</button>
+        <button class="btn btn-primary">Start Building</button>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="glow"></div>
+
+    <div class="container hero-grid">
+
+      <div>
+        <div class="badge">
+          ⚡ AI-Native Software Creation Platform
+        </div>
+
+        <h1>
+          Create <span class="gradient">Software</span><br>
+          With Ideas
+        </h1>
+
+        <p>
+          Generate full-stack applications instantly using AI.
+          Build SaaS platforms, websites, dashboards, AI tools,
+          marketplaces, and mobile-ready apps without writing code.
+        </p>
+
+        <div class="prompt-box">
+          <div class="prompt-header">
+            <strong>AI Builder</strong>
+
+            <div class="dots">
+              <div class="dot"></div>
+              <div class="dot"></div>
+              <div class="dot"></div>
+            </div>
+          </div>
+
+          <textarea placeholder="Describe your app idea...">Build me an AI SaaS dashboard with authentication, Stripe billing, analytics, admin panel, and team collaboration.</textarea>
+
+          <div class="ai-actions">
+            <button class="btn btn-primary">
+              Generate App
+            </button>
+
+            <div class="tag">Frontend</div>
+            <div class="tag">Backend</div>
+            <div class="tag">Database</div>
+            <div class="tag">Deploy</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="preview">
+
+        <div class="preview-top">
+          <div class="url">
+            https://voidstudio.app/my-ai-saas
+          </div>
+
+          <button class="btn btn-primary">
+            Live
+          </button>
+        </div>
+
+        <div class="preview-body">
+
+          <div class="dashboard">
+
+            <div class="sidebar">
+              <div class="side-item active">Dashboard</div>
+              <div class="side-item">Projects</div>
+              <div class="side-item">Deployments</div>
+              <div class="side-item">Database</div>
+              <div class="side-item">Functions</div>
+              <div class="side-item">Marketplace</div>
+              <div class="side-item">Settings</div>
+            </div>
+
+            <div class="workspace">
+              <h3>AI Generated Workspace</h3>
+              <p class="small">
+                Full-stack application generated in 24 seconds with hosting,
+                database, authentication, API routes, and responsive UI.
+              </p>
+
+              <div class="cards">
+                <div class="card">
+                  <h4>Frontend</h4>
+                  <p class="small">
+                    Next.js + Tailwind generated automatically.
+                  </p>
+                </div>
+
+                <div class="card">
+                  <h4>Backend</h4>
+                  <p class="small">
+                    APIs, auth, billing, storage, and server functions.
+                  </p>
+                </div>
+
+                <div class="card">
+                  <h4>Deployment</h4>
+                  <p class="small">
+                    Live URL deployed globally with edge infrastructure.
+                  </p>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+
+      <div class="section-title">
+        <h2>Everything In One Platform</h2>
+        <p>
+          AI generation, infrastructure, deployment, backend systems,
+          visual editing, databases, hosting, workflows, and monetization —
+          unified into a single creation engine.
+        </p>
+      </div>
+
+      <div class="feature-grid">
+
+        <div class="feature">
+          <div class="feature-icon">🤖</div>
+          <h3>AI App Generator</h3>
+          <p>
+            Generate complete applications from natural language prompts
+            including frontend, backend, auth, APIs, database schemas,
+            dashboards, and responsive layouts.
+          </p>
+        </div>
+
+        <div class="feature">
+          <div class="feature-icon">🎨</div>
+          <h3>Visual Builder</h3>
+          <p>
+            Drag-and-drop editing with real-time AI assistance.
+            Modify layouts visually or update projects instantly using prompts.
+          </p>
+        </div>
+
+        <div class="feature">
+          <div class="feature-icon">🚀</div>
+          <h3>One-Click Deploy</h3>
+          <p>
+            Deploy globally in seconds with custom domains,
+            API hosting, static hosting, edge infrastructure,
+            and scalable cloud containers.
+          </p>
+        </div>
+
+        <div class="feature">
+          <div class="feature-icon">🛠️</div>
+          <h3>AI Debugger</h3>
+          <p>
+            Tell the AI what to fix or improve:
+            dark mode, mobile UI, performance optimization,
+            payment systems, workflows, or analytics.
+          </p>
+        </div>
+
+        <div class="feature">
+          <div class="feature-icon">🧩</div>
+          <h3>Marketplace</h3>
+          <p>
+            Publish templates, SaaS starters, AI tools,
+            dashboards, e-commerce systems,
+            and monetize creations globally.
+          </p>
+        </div>
+
+        <div class="feature">
+          <div class="feature-icon">🌐</div>
+          <h3>Fork Any Website</h3>
+          <p>
+            Paste a URL and AI recreates the editable structure,
+            components, layouts, and workflows for rapid customization.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+
+      <div class="section-title">
+        <h2>Modern AI Infrastructure</h2>
+        <p>
+          Built for scale using cloud-native infrastructure,
+          isolated runtime environments, AI coding agents,
+          and global deployment systems.
+        </p>
+      </div>
+
+      <div class="architecture">
+
+        <div class="stack-box">
+          <h4>Frontend</h4>
+          <ul>
+            <li>Next.js</li>
+            <li>Tailwind CSS</li>
+            <li>Monaco Editor</li>
+            <li>Realtime Preview</li>
+          </ul>
+        </div>
+
+        <div class="stack-box">
+          <h4>Backend</h4>
+          <ul>
+            <li>Node.js</li>
+            <li>FastAPI</li>
+            <li>Auth Engine</li>
+            <li>Server Functions</li>
+          </ul>
+        </div>
+
+        <div class="stack-box">
+          <h4>AI Layer</h4>
+          <ul>
+            <li>OpenAI APIs</li>
+            <li>Multi-Agent Workflows</li>
+            <li>Code Generation</li>
+            <li>AI Refactoring</li>
+          </ul>
+        </div>
+
+        <div class="stack-box">
+          <h4>Infrastructure</h4>
+          <ul>
+            <li>Docker</li>
+            <li>Kubernetes</li>
+            <li>Firecracker VMs</li>
+            <li>Global Edge Deploy</li>
+          </ul>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+
+      <div class="section-title">
+        <h2>Simple Pricing</h2>
+        <p>
+          Start building for free and scale into professional AI-powered
+          software infrastructure as your products grow.
+        </p>
+      </div>
+
+      <div class="pricing">
+
+        <div class="price-card">
+          <h3>Free</h3>
+          <div class="price">$0<span>/month</span></div>
+
+          <ul>
+            <li>AI website generation</li>
+            <li>Shared hosting</li>
+            <li>Basic deployments</li>
+            <li>Limited generations</li>
+          </ul>
+
+          <button class="btn btn-outline" style="width:100%">
+            Start Free
+          </button>
+        </div>
+
+        <div class="price-card featured">
+          <h3>Pro</h3>
+          <div class="price">$49<span>/month</span></div>
+
+          <ul>
+            <li>Unlimited projects</li>
+            <li>Custom domains</li>
+            <li>Advanced AI models</li>
+            <li>Private repositories</li>
+            <li>Realtime collaboration</li>
+          </ul>
+
+          <button class="btn btn-primary" style="width:100%">
+            Upgrade Now
+          </button>
+        </div>
+
+        <div class="price-card">
+          <h3>Enterprise</h3>
+          <div class="price">Custom</div>
+
+          <ul>
+            <li>AI workflow automation</li>
+            <li>Internal app generation</li>
+            <li>Dedicated infrastructure</li>
+            <li>Enterprise security</li>
+            <li>Private cloud deployment</li>
+          </ul>
+
+          <button class="btn btn-outline" style="width:100%">
+            Contact Sales
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container">
+
+      <div class="cta-box">
+
+        <h2>
+          The Operating System<br>
+          For Software Creation
+        </h2>
+
+        <p>
+          Build SaaS platforms, AI startups, websites, internal tools,
+          marketplaces, dashboards, APIs, and mobile-ready products
+          from simple ideas using AI-native infrastructure.
+        </p>
+
+        <button class="btn btn-primary">
+          Launch VoidStudio
+        </button>
+
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        © 2026 VoidStudio. Create software with ideas.
+      </div>
+
+      <div>
+        AI Builder • Hosting • Infrastructure • Deployment • Marketplace
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
